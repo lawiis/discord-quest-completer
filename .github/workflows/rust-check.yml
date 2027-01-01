@@ -6,6 +6,7 @@ on:
     paths:
       - '**/*.rs'
       - '**/Cargo.toml'
+      - '.github/workflows/rust-check.yml'
   workflow_dispatch:
   
 env:
@@ -60,15 +61,11 @@ jobs:
         env:
           GAME_LIST_URL: ${{ secrets.GAME_LIST_URL }}
         run: |
-          curl -L -o src/assets/gamelist.json $GAME_LIST_URL
-          if [ ! -f src/assets/gamelist.json ]; then
-            echo "Failed to download game list"
-            exit 1
+          if [[ -n "$GAME_LIST_URL" ]]; then
+            curl --fail --silent --show-error --location --retry 3 \
+              --output src/assets/gamelist.json "$GAME_LIST_URL"
           fi
-          if [ ! -s src/assets/gamelist.json ]; then
-            echo "Game list is empty"
-            exit 1
-          fi
+          node -e 'const games = require("./src/assets/gamelist.json"); if (!Array.isArray(games) || !games.length) throw new Error("Expected a non-empty game list");'
       
       # Build src-win
       - name: Build src-win project x86_64 binary
@@ -166,7 +163,7 @@ jobs:
         with:
           name: ${{ env.win_build_debug_dir }}.zip
           path: |
-            ./build/${{ env.win_build_release_dir }}.zip
+            ./build/${{ env.win_build_debug_dir }}.zip
             
       - name: Upload Release Artifacts
         uses: actions/upload-artifact@v4
