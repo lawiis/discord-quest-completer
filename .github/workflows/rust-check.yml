@@ -99,12 +99,11 @@ jobs:
           name: tauri-win-release
           # Bro exported the whole giga release folder of tauri
           # pick only the files we need for the release like the binary and the data folder
-          # resource folders and installers.
+          # and installers.
           path: |
             src-tauri/target/release/discord-quest-completer.exe
             src-tauri/target/release/bundle/
             src-tauri/target/release/data/
-            src-tauri/target/release/resources/
 
       - name: Create artifact (debug)
         id: create_artifact_debug
@@ -115,7 +114,6 @@ jobs:
             src-tauri/target/debug/discord-quest-completer.exe
             src-tauri/target/debug/bundle/
             src-tauri/target/debug/data/
-            src-tauri/target/debug/resources/
 
   release-check:
     needs: build-tauri
@@ -144,13 +142,11 @@ jobs:
           mkdir -p ./build/${{ env.win_build_release_dir }}
           cp tauri-win-release/discord-quest-completer.exe ./build/${{ env.win_build_release_dir }}/
           cp -r tauri-win-release/data/ ./build/${{ env.win_build_release_dir }}/
-          cp -r tauri-win-release/resources/ ./build/${{ env.win_build_release_dir }}/
           zip -r ./build/${{ env.win_build_release_dir }}.zip ./build/${{ env.win_build_release_dir }}
           
           mkdir -p ./build/${{ env.win_build_debug_dir }}
           cp tauri-win-debug/discord-quest-completer.exe ./build/${{ env.win_build_debug_dir }}/
           cp -r tauri-win-debug/data/ ./build/${{ env.win_build_debug_dir }}/
-          cp -r tauri-win-debug/resources/ ./build/${{ env.win_build_debug_dir }}/
           zip -r ./build/${{ env.win_build_debug_dir }}.zip ./build/${{ env.win_build_debug_dir }}
 
           echo "win_build_release_dir=${{ env.win_build_release_dir }}" >> $GITHUB_ENV
