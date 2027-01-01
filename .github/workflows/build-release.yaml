@@ -90,7 +90,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           args: ${{ matrix.args }}
-      
+
+      - name: Stage portable app resources
+        shell: bash
+        run: install -D src-tauri/resources/src-win.exe src-tauri/target/release/data/src-win.exe
+
       - name: Create artifact for release
         id: create_artifact_for_release
         uses: actions/upload-artifact@v4

@@ -92,6 +92,13 @@ jobs:
           args: ${{ matrix.args }}
           includeDebug: true
 
+      - name: Stage portable app resources
+        shell: bash
+        run: |
+          for profile in release debug; do
+            install -D src-tauri/resources/src-win.exe "src-tauri/target/$profile/data/src-win.exe"
+          done
+
       - name: Create artifact for release
         id: create_artifact_for_release
         uses: actions/upload-artifact@v4
